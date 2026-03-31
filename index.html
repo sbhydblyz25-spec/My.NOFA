@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحميل تطبيق NOFA</title>
+    <style>
+        :root {
+            --gem-glow: #00f2ff;
+            --gem-deep: #7000ff;
+            --bg-dark: #050505;
+        }
+
+        body {
+            background: var(--bg-dark);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%; height: 100%;
+            z-index: 1;
+            top: 0; left: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: drift linear infinite;
+        }
+
+        @keyframes drift {
+            from { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            to { transform: translateY(-10vh) scale(1.2); opacity: 0.6; }
+        }
+
+        .main-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .gem-box {
+            animation: floating 3s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); filter: drop-shadow(0 0 15px var(--gem-glow)); }
+            50% { transform: translateY(-20px); filter: drop-shadow(0 0 35px var(--gem-deep)); }
+        }
+
+        .app-title {
+            font-size: 65px;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--gem-glow), #fff, var(--gem-deep));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 10px 0;
+            letter-spacing: 12px;
+        }
+
+        .btn-download {
+            display: inline-block;
+            padding: 22px 70px;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 20px;
+            background: linear-gradient(45deg, var(--gem-deep), var(--gem-glow));
+            background-size: 200% auto;
+            box-shadow: 0 0 25px var(--gem-deep);
+            transition: 0.5s;
+            animation: pulseBtn 2s infinite;
+        }
+
+        @keyframes pulseBtn {
+            0% { transform: scale(1); box-shadow: 0 0 20px var(--gem-deep); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px var(--gem-glow); }
+            100% { transform: scale(1); box-shadow: 0 0 20px var(--gem-deep); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="main-content">
+        <div class="gem-box">
+            <svg width="160" height="160" viewBox="0 0 100 100" fill="none">
+                <defs>
+                    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:var(--gem-glow)" />
+                        <stop offset="100%" style="stop-color:var(--gem-deep)" />
+                    </linearGradient>
+                </defs>
+                <path d="M25 35 L50 20 L75 35 L85 55 L50 85 L15 55 Z" stroke="url(#g)" stroke-width="3" />
+                <path d="M25 35 H75 L50 85 L25 35 Z" stroke="url(#g)" stroke-width="1" opacity="0.4"/>
+            </svg>
+        </div>
+
+        <h1 class="app-title">NOFA</h1>
+        <p style="color: #888; margin-bottom: 40px;">💎 الإصدار الأول 💎</p>
+
+        <a href="#" class="btn-download">تحميل APK</a>
+    </div>
+
+    <script>
+        const container = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const s = (Math.random() * 3 + 1) + 'px';
+            p.style.width = s; 
+            p.style.height = s;
+            p.style.left = (Math.random() * 100) + 'vw';
+            p.style.animationDuration = (Math.random() * 4 + 3) + 's';
+            p.style.animationDelay = (Math.random() * 5) + 's';
+            container.appendChild(p);
+        }
+    </script>
+</body>
+</html>
